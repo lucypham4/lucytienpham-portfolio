@@ -44,18 +44,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    // The theme script stamps data-theme on <html> before React hydrates, so
-    // the server markup and the client tree differ here by design.
+    // Dark is the default, so the server renders it; the theme script then
+    // swaps in a saved choice before React hydrates, so the server markup and
+    // the client tree can differ here by design.
     <html
       lang="en"
+      data-theme="dark"
       className={`${openSans.variable} ${robotoMono.variable} h-full antialiased`}
       suppressHydrationWarning
     >
       <body className="font-sans min-h-full flex flex-col">
         {/* Runs before first paint so the page never flashes the wrong
-            palette. Light is the default; only an explicit choice moves off it. */}
+            palette. Dark is the default; only an explicit choice moves off it. */}
         <Script id="theme-init" strategy="beforeInteractive">
-          {`(function(){try{var s=localStorage.getItem('theme');document.documentElement.dataset.theme=s==='dark'?'dark':'light';}catch(e){document.documentElement.dataset.theme='light';}})();`}
+          {`(function(){try{var s=localStorage.getItem('theme');document.documentElement.dataset.theme=s==='light'?'light':'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();`}
         </Script>
         <Nav />
         <main className="flex-1">{children}</main>
